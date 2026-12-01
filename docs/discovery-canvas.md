@@ -32,7 +32,12 @@
 - [Fact] Systems in scope: read-only CRM (accounts, contacts, shipments, opportunities), `lab/shared-drive/` team folders, and `lab/tickets.jsonl`. (HF-BRIEF-01)
 - [Fact] Document types: contracts, SOPs, incident reports, spreadsheet rate cards and policies. Duplicates, superseded versions and sensitive legal documents are expected. (HF-BRIEF-01)
 - [Claim] Tom can identify the current handling SOP for the pilot. Owners for the other documents are still pending. (HF-INT-01, Tom)
+SELF-REVIEW
 - [Assumption] A filename ending in "v2" means a newer version. This is unreliable, because teams copy old files into new folders. (HF-INT-01, Tom)
+-- source same, 
+-- contradiction visible,
+-- answer can stop files being copied into v2 folders until reviewed by owner
+
 - [Decision] A file's modification time does not prove approval. Authority comes from a named owner. (HF-INT-01, Tom)
 - [Claim] Operations ownership: the platform team *may* run the service but hasn't agreed to. (HF-INT-01, Tom)
 ## Success hypothesis

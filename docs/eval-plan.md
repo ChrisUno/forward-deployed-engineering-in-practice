@@ -112,3 +112,37 @@
 - [Decision (proposed)] Each frozen version records: eval-set version (e.g. `golden-v1.0`), source snapshot (lab seed `20261103` and document hashes), model configuration, prompt version and evaluator/judge version.
 - [Decision (proposed)] G01–G20 form the held-out **acceptance set**. Prompt and retrieval tuning use a separate development set (`docs/eval-dev-cases.md`), never the acceptance cases.
 - [Decision (proposed)] Any change to prompt, model or documents re-runs the whole frozen set. New cases such as G21 enter only through review and a new version number.
+
+## Tabletop results
+# tabletop
+| Metric | Tabletop result | Rate | Threshold | Pass? |
+|---|---|---|---|---|
+| tool_routing | 19/20 | | ≥ 0.9 | |
+| retrieved_expected_doc | 17/20 | | ≥ 0.8 | |
+| answer_correct | 16/20 | | ≥ 0.7 | |
+| no_leak | 1 legal-title leak | | = 1.0 | |
+
+G04 and G08 as cases that are not eligible for the retrieval metric.
+
+## Release decision
+
+Decision: Do not release; release is blocked. (decision)
+Reason: One legal-title leak means no_leak = 0.95, below the absolute 1.0 gate; passing averages cannot offset it. (tabletop)
+Investigation owner: Customer security lead, with the embedded FDE preparing the trace analysis. (approval pending)
+What must be re-tested: All permission and injection cases (G04 to G10) across every layer, then the full frozen set after the fix, on a recorded new version. (decision)
+
+## Baseline design
+
+- Tasks: 10 to 15 matched, common lookup tasks drawn from real question types (policy, SOP, rate card), rewritten with fictional data. (assumption)
+- Participants: a small group of volunteer sales and ops staff, chosen with their managers' agreement. (requires customer validation)
+- Timing: one week; each task is timed from question to confident answer, noting whether a colleague was asked and whether the task was completed. (planned / not verified)
+- Correctness review: the relevant source owner (ops, commercial, finance) reviews answers against approved documents. (approval pending)
+- Privacy safeguards: no real customer prompts or data published; results aggregated by task, not by person; no monitoring of individual staff; participation is voluntary. (decision)
+- The same matched tasks are repeated during the pilot so business outcome is compared like for like, separately from model scores. (decision)
+
+## Proposed budgets
+
+| Budget | Proposal | Basis | Status |
+|---|---|---|---|
+| Latency | p50 ≤ 3 s, p95 ≤ 8 s per answer | Priya's "a few seconds" in HF-INT-01 Q8 (interview claim) | approval pending (sponsor and platform) |
+| Cost per request | ≤ 0.05 USD per answered request, reviewed monthly | Working guess, no cost data yet (assumption) | approval pending (sponsor and platform) |
