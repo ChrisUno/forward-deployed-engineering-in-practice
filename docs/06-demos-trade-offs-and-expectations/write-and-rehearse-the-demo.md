@@ -18,9 +18,9 @@ Write a decision-focused ten-minute demo for the sponsor, showing normal, permis
 ## Results
 - [Demo script](../demo-script.md)
 - Rehearsal type: **self-review** (timer, alone)
-- Actual rehearsal duration: **<09:58>**
+- Actual rehearsal duration: **<09:58>** (recording available on request)
 - Questions raised:
-  1. "Can we include every team, shipment updates and ticket-model training by the same pilot date?" (sponsor challenge)
+  1. "Can we include every team, shipment updates and ticket-model training by thgit e same pilot date?" (sponsor challenge)
   2. "Why does the assistant refuse instead of just saying the document is restricted?"
   3. "If search is down, how do users know the policy hasn't disappeared?"
 - Changes made:
