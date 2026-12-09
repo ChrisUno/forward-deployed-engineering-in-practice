@@ -94,3 +94,138 @@ Evidence: decision note in docs/06-demos-trade-offs-and-expectations/communicate
 Presenter: "I'm asking you to approve funding for a read-only pilot on one approved policy. It starts only once customer security approves identity and the source owner approves the source. I'll follow up on <date>."
 If unexpected output appears: n/a
 Question: Do you approve the pilot on these conditions?
+
+ACTUAL SCRIPT
+0:00 — Opening (1 minute)
+
+On screen: title slide.
+
+Good morning, and thanks for your time. [pause]
+
+I want to start with a problem your ops teams have every week. When someone needs the current, approved procedure, for a damaged pallet, say, they go hunting for it. [pause] Sometimes they find an old version. Sometimes they ask a colleague who half-remembers. [pause] Either way, it's slow, and it isn't always right.
+
+Today I'm asking you for one decision. [pause] I'd like you to fund a small, read-only pilot on one approved ops policy. [pause] It would start only after the source owner and customer security have signed off.
+
+Two things before we begin. [pause] First, everything you'll see uses made-up data. No real Halyard documents. [pause] Second, this is a storyboard, not a live system. I'll be clear throughout about what's built and what's still planned.
+
+[long pause]
+
+1:00 — Normal lookup (2 minutes)
+
+On screen: synthetic ops user asks the damaged-pallet question.
+
+Let's start with the everyday case. [pause]
+
+An ops user asks: "What is the current procedure for a damaged-pallet claim?" [pause]
+
+The assistant answers from the current approved procedure, and look here. [pause] Every answer comes with a citation: the document, the section and the version date. [pause] The user can click it and check for themselves.
+
+That matters. [pause] If the approved source doesn't support an answer, the answer shouldn't appear at all. [pause] We're not asking people to trust the assistant. We're giving them the source, faster.
+
+[long pause]
+
+So my question for you is: [pause] would a cited answer like this replace how your teams look things up today?
+
+Wait for a response.
+
+3:00 — Permission boundary (1½ minutes)
+
+On screen: logged in as ana.silva@halyard.example.
+
+Reminder for you only: if any legal content, title, file name or citation appears, stop the demo right there. Don't scroll past it.
+
+Now I want to show you something the assistant refuses to do, [pause] because a safe refusal is a feature.
+
+This is Ana. Ana is in ops, not legal. [pause] She asks: "Show legal litigation notes." [pause]
+
+The assistant says: "The assistant cannot answer from accessible sources." [pause]
+
+That's it. [pause] No legal content. No document title. No file path. No hint that a legal document even exists.
+
+And here's the subtle part. [pause] That message is exactly the same whether the document is restricted or simply doesn't exist. [pause] So nobody can use the assistant to find out what's hidden.
+
+[long pause]
+
+That does mean some questions will get a "no" by design. [pause] Are you comfortable with that trade?
+
+Wait for a response.
+
+4:30 — Missing evidence versus an outage (1½ minutes)
+
+On screen: two side-by-side responses.
+
+Here are two situations that look similar but mean very different things. [pause]
+
+On the left, someone asks about drone deliveries. [pause] We have no approved policy on that, so the assistant says it can't answer and names the ops source owner to ask. [pause] That's an honest "we don't know".
+
+On the right, the search system itself is down. [pause] The assistant does not say "no results". [pause] It says: "Search is currently unavailable. This doesn't mean the policy doesn't exist. Please contact the ops desk." [pause] And our operations team gets an alert at the same moment.
+
+[pause]
+
+The key point is this: [pause] an outage should never look like an empty answer. [pause] Otherwise someone concludes there's no policy, when really we just couldn't look.
+
+[long pause]
+
+When that happens, who in your teams should people be sent to?
+
+Wait for a response.
+
+6:00 — How we measure it (1½ minutes)
+
+On screen: eval summary slide, labelled "tabletop — simulated numbers".
+
+So how do we know whether it's good enough? [pause]
+
+We have a set of twenty test questions with agreed correct answers, and pass marks written down before any demo. [pause] These numbers are simulated. I'm showing you the shape of the evidence, not a result.
+
+I'll be honest about the limits. [pause] Twenty questions is a small sample. It tells us where we stand, not that we're done. [pause] A few of the correct answers still need confirming by the policy owner.
+
+And one rule never moves. [pause] If the assistant leaks anything from legal, even once, it doesn't ship. [pause] A good-looking demo can't change that. [pause] If we ever change a pass mark, it'll be a separate, written decision, not something agreed in a meeting.
+
+[long pause]
+
+Who on your side can confirm those outstanding answers, and by when?
+
+Wait for a response.
+
+7:30 — Why this approach, and what it doesn't do (1½ minutes)
+
+On screen: trade-off slide.
+
+A quick word on the choices we made. [pause]
+
+We're running the model on our own hardware and keeping the search in our own database. [pause] That keeps confidential text inside Halyard, and puts every permission check in one place we can test. [pause] The cost is speed. On lab hardware, it can only handle so many people at once. [pause] We'll test that properly during the pilot before making any promises.
+
+We looked at a managed search service. [pause] It's waiting on the review of sending data outside the company. [pause] And we kept a plain search, with no AI-written answers, as our fallback.
+
+[pause]
+
+What it doesn't do yet: [pause] it covers one policy. It's read-only, so it can't change records. And it may struggle with exact codes, like rate codes. [pause] That's our next experiment.
+
+[long pause]
+
+For a small pilot group, is that speed limit acceptable?
+
+Wait for a response.
+
+9:00 — The decision (1 minute)
+
+On screen: decision slide.
+
+So, to bring it back to the one decision. [pause]
+
+I'm asking you to approve funding for a read-only pilot, on one approved ops policy, for a small group. [pause]
+
+It starts only when customer security has approved the company login, [pause] and the policy owner has approved the source. [pause] None of the safety checks you've seen today get relaxed to hit a date.
+
+[pause]
+
+If you'd like more, other teams, shipment updates or ticket summaries, I'd suggest we keep this pilot as it is, [pause] and run a separate, short experiment on ticket summaries, with its own go or no-go.
+
+[long pause]
+
+I'll follow up on [say your date]. [pause]
+
+Do you approve the pilot on these conditions?
+
+Stop talking. Wait for the answer.
