@@ -1,41 +1,19 @@
-# OS-generated files
-.DS_Store
-Thumbs.db
-
-# Editors and IDEs
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Logs and temporary files
-*.log
-*.tmp
-.tmp/
-.cache/
-
-# Environment and secrets
+# local environment and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
-# Dependencies
+# dependencies and build output
 node_modules/
-vendor/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Build outputs
-build/
 dist/
-out/
+build/
+__pycache__/
+.venv/
 
-# Coverage reports
-coverage/
-.coverage
-htmlcov/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
